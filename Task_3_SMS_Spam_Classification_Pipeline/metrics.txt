@@ -1,0 +1,7 @@
+Accuracy score for the pipeline = 0.9838565022421525
+Precision score for the pipeline = 0.9517241379310345
+Recall score for the pipeline = 0.9261744966442953
+Accuracy score for the pipeline = 0.9387755102040817
+Accuracy score for the pipeline = 
+[[959   7]
+ [ 11 138]]
