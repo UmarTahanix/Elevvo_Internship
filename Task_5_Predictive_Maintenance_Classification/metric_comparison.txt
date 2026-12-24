@@ -1,0 +1,40 @@
+METRIC COMPARISON ACROSS MODELS
+==================================================
+
+Dummy Classifier
+  test_accuracy: 0.966 (+/- 0.000)
+  test_precision: 0.000 (+/- 0.000)
+  test_recall: 0.000 (+/- 0.000)
+  test_f1: 0.000 (+/- 0.000)
+   Confusion Matrix:
+[[7729    0]
+ [ 271    0]]
+
+Random Forest
+  test_accuracy: 0.980 (+/- 0.001)
+  test_precision: 0.728 (+/- 0.035)
+  test_recall: 0.683 (+/- 0.043)
+  test_f1: 0.703 (+/- 0.022)
+   Confusion Matrix:
+[[7659   70]
+ [  86  185]]
+
+Decision Tree
+  test_accuracy: 0.977 (+/- 0.003)
+  test_precision: 0.696 (+/- 0.056)
+  test_recall: 0.576 (+/- 0.071)
+  test_f1: 0.629 (+/- 0.059)
+   Confusion Matrix:
+[[7661   68]
+ [ 115  156]]
+
+XGBoost
+  test_accuracy: 0.982 (+/- 0.002)
+  test_precision: 0.740 (+/- 0.049)
+  test_recall: 0.753 (+/- 0.037)
+  test_f1: 0.745 (+/- 0.029)
+   Confusion Matrix:
+[[7656   73]
+ [  67  204]]
+
+XGBoost has the fewest false negatives "missed alarms", and the highest accuracy, precision, recall and f1-score

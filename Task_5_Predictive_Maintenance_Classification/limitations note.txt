@@ -1,0 +1,6 @@
+Excluding TWF/HDFPWF/OSF/RNF prevents leakage but removes the exact rule-based signals behind Machine failure,
+forcing the model to infer failure from raw sensors alone; error analysis shows both
+false negatives and false positives cluster near likely threshold boundaries, like tool wear ~200+ min, high speed with torque,
+reflecting this inherent ambiguity rather than a modeling flaw. Hyperparameter tuning was limited to class-imbalance handling (class_weight / scale_pos_weight),
+the classification threshold was left at the default 0.5 despite the clear missed-alarm vs false-alarm cost asymmetry, and results come from a single train/test split, stratified cross validation, and
+random seed with a small absolute number of failure cases (339 cases). The dataset is synthetic, so performance may not generalize to real sensor data.

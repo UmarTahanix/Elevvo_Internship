@@ -1,0 +1,6 @@
+Missed alarms "false negatives" and false alarms "false positives" both cluster predominantly around borderline operating conditions, 
+particularly tool wear near 200+ minutes and high rotational speed paired with low torque, 
+suggesting these are geniuinely ambiguous cases near the data's failure thresholds rather than 
+random modoel errors. Given that missed failures carry substantially higher real-world cost 
+(unplanned downtime, potential equipment damage) than false alarms (an unnecessary inspection), the final model 
+was selected in part for minimizing false negatives, even at a marginal cost in false positives.
