@@ -29,6 +29,8 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratif
 
 # Majority-class Baseline
 # Dummy score: 0.8663677130044843
+# Spam is the minority class. A trivial "always ham" classifier reaches high accuracy, while catching zero spam.
+# Precision, recall, and F1 on the spam class are the relevant metrics
 dummy_clf = DummyClassifier(strategy='most_frequent')
 dummy_clf.fit(X_train, y_train)
 dummy_score = dummy_clf.score(X_test, y_test)
@@ -51,17 +53,17 @@ pipe.fit(X_train, y_train)
 
 y_pred = pipe.predict(X_test)
 
-print(f"Accuracy score for the pipeline = {accuracy_score(y_pred=y_pred, y_true=y_test)}")
-print(f"Precision score for 1 = {precision_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}")
-print(f"Recall score for 1 = {recall_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}")
-print(f"F1 score for 1 = {f1_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}")
+print(f"Accuracy score for the pipeline = {accuracy_score(y_pred=y_pred, y_true=y_test):.3f}")
+print(f"Precision score for 1 = {precision_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}")
+print(f"Recall score for 1 = {recall_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}")
+print(f"F1 score for 1 = {f1_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}")
 print(f"Confusion Matrix for 1 : \n{confusion_matrix(y_test, y_pred)}")
 
 with open("metrics.txt", "w") as f:
-    f.write(f"Accuracy score for the pipeline = {accuracy_score(y_pred=y_pred, y_true=y_test)}\n")
-    f.write(f"Precision score for the pipeline = {precision_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}\n")
-    f.write(f"Recall score for the pipeline = {recall_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}\n")
-    f.write(f"Accuracy score for the pipeline = {f1_score(y_pred=y_pred, y_true=y_test, pos_label='spam')}\n")
+    f.write(f"Accuracy score for the pipeline = {accuracy_score(y_pred=y_pred, y_true=y_test):.3f}\n")
+    f.write(f"Precision score for the pipeline = {precision_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}\n")
+    f.write(f"Recall score for the pipeline = {recall_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}\n")
+    f.write(f"Accuracy score for the pipeline = {f1_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}\n")
     f.write(f"Accuracy score for the pipeline = \n{confusion_matrix(y_pred=y_pred, y_true=y_test)}\n")
 
 PrecisionRecallDisplay.from_estimator(pipe, X_test, y_test)

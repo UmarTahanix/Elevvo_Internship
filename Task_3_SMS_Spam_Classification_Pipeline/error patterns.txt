@@ -1,0 +1,9 @@
+False positives (ham -> spam): short informal messages containing spam-like tokens
+("msg", "reply", "phone", "number", "pic"), like
+"K..u also dont msg or reply to his msg..", "Can u get pic msgs to your phone?"
+
+False negatives (spam -> ham): spam that mimics personal missed-call / chat messages, joke//news headlines, 
+classified ads, or heavily abbreviated content lacking strong promotional vocabulary, like 
+"ringtoneking 84484", "Latest News! Police station toilet stolen, cops have nothing to go on!",
+"For sale - arsenal dartboard. Good condition but no doubles or trebles!", 
+"Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123"
