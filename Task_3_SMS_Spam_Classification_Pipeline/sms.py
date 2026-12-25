@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import joblib
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.linear_model import LogisticRegression
@@ -65,6 +66,9 @@ with open("metrics.txt", "w") as f:
     f.write(f"Recall score for the pipeline = {recall_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}\n")
     f.write(f"Accuracy score for the pipeline = {f1_score(y_pred=y_pred, y_true=y_test, pos_label='spam'):.3f}\n")
     f.write(f"Accuracy score for the pipeline = \n{confusion_matrix(y_pred=y_pred, y_true=y_test)}\n")
+
+# Save pipeline
+joblib.dump(pipe, "pipeline.joblib")
 
 PrecisionRecallDisplay.from_estimator(pipe, X_test, y_test)
 plt.show()
